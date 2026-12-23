@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam Email Detector — TensorFlow LSTM</title>
+  <meta name="description" content="Detect spam emails with a TensorFlow Embedding + LSTM deep learning model, running right in your browser." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="./app.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">✉</div>
+        <div>
+          <h1>Spam Email Detector</h1>
+          <p>TensorFlow · Embedding + LSTM · Runs in your browser</p>
+        </div>
+      </div>
+      <a class="gh-link" href="https://github.com/farhanmugdho/Spam-Email-Detector" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
+
+    <div class="badges">
+      <span class="chip">96.3% test accuracy</span>
+      <span class="chip">5,171 emails trained</span>
+      <span class="chip">Balanced Spam / Ham</span>
+      <span class="chip">No server · 100% client-side</span>
+    </div>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Enter an email</h2>
+          <span class="muted">Paste the subject and body</span>
+        </div>
+        <div class="card-body">
+          <textarea id="emailInput" placeholder="Subject: WIN A FREE PRIZE!!!&#10;Click here to claim your cash bonus and limited time offer..." spellcheck="false"></textarea>
+          <div class="samples">
+            <span class="muted small">Try a sample:</span>
+            <button type="button" class="chip-btn" data-sample="Subject: WIN A FREE PRIZE!!! Congratulations! You have been selected to receive a $1000 cash bonus. Click now to claim your reward and limited time offer.">Spam sample</button>
+            <button type="button" class="chip-btn" data-sample="Subject: Project update&#10;Hi team, please review the attached quarterly report and share your feedback by Friday. Let me know if you need anything else.">Ham sample</button>
+          </div>
+          <button id="analyzeBtn" class="primary" type="button" disabled>Analyze Email</button>
+          <div id="status" class="status">Initializing...</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Result</h2>
+          <span class="muted">Spam probability</span>
+        </div>
+        <div class="card-body">
+          <div id="result" class="hidden">
+            <div class="result-top">
+              <span id="resultBadge" class="badge">—</span>
+              <span id="tokenInfo" class="muted small"></span>
+            </div>
+            <div class="meter">
+              <div class="meter-labels"><span>Spam <strong id="spamPct">0%</strong></span><span>Ham <strong id="hamPct">0%</strong></span></div>
+              <div class="meter-track"><div id="barSpam" class="meter-spam"></div><div id="barHam" class="meter-ham"></div></div>
+            </div>
+            <div class="preview">
+              <div class="muted small">Cleaned text fed into the model</div>
+              <p id="cleanPreview"></p>
+            </div>
+          </div>
+          <div id="placeholder" class="placeholder">
+            <div class="placeholder-icon">🔍</div>
+            <p>Enter an email and click <strong>Analyze Email</strong> to classify it.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card how">
+      <div class="card-head"><h2>How it works</h2></div>
+      <div class="steps">
+        <div class="step"><span>01</span><div><strong>Balance &amp; clean</strong><p>Downsample Ham to 1,499, remove “Subject”, punctuation, and stopwords.</p></div></div>
+        <div class="step"><span>02</span><div><strong>Tokenize &amp; pad</strong><p>Map words to integers (39,840-word vocabulary) and pad sequences to 100 tokens.</p></div></div>
+        <div class="step"><span>03</span><div><strong>Embedding + LSTM</strong><p>Learn 32-dim word vectors, read sequences with a 16-unit LSTM, classify with sigmoid.</p></div></div>
+      </div>
+    </section>
+
+    <footer>Built with TensorFlow / Keras · Exported to TensorFlow.js for the web · <a href="https://github.com/farhanmugdho/Spam-Email-Detector">Source code</a></footer>
+  </div>
+</body>
+</html>

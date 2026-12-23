@@ -1,6 +1,8 @@
 # Spam Email Detector (TensorFlow)
 
-A deep learning project that classifies emails as **Spam** or **Ham (Not Spam)** using TensorFlow / Keras, based on the GeeksforGeeks article [Detecting Spam Emails Using Tensorflow in Python](https://www.geeksforgeeks.org/nlp/detecting-spam-emails-using-tensorflow-in-python).
+A deep learning project that classifies emails as **Spam** or **Ham (Not Spam)** using TensorFlow / Keras, based on the Geeksforgeeks article [Detecting Spam Emails Using Tensorflow in Python](https://www.geeksforgeeks.org/nlp/detecting-spam-emails-using-tensorflow-in-python).
+
+**Live web app:** https://spam-email-detector.vercel.app — paste an email and classify it in the browser using the exact trained LSTM model exported to TensorFlow.js (no Python backend needed).
 
 ## What it does
 
@@ -72,14 +74,36 @@ label, probability = predict_email("Meeting moved to 3 PM tomorrow. Please confi
 print(label, probability)
 ```
 
+## Web app (Vercel)
+
+The `web/` folder holds a static browser app powered by TensorFlow.js. It loads the exact weights exported from `spam_model.keras` (`export_web_model.py`), applies the same cleaning + tokenization as Python, and predicts Spam/Ham client-side.
+
+Run locally:
+```bash
+python spam_email_detector.py   # train (creates spam_model.keras + tokenizer.pkl)
+python export_web_model.py      # export weights into web/model/ + web/tokenizer.json
+cd web
+npx serve .
+```
+
+Deploy on Vercel: the root `vercel.json` sets `"rootDirectory": "web"`, so importing this GitHub repo into Vercel deploys the web app directly.
+
 ## Project structure
 
 ```text
 .
 ├── spam_email_detector.py  # Full training + prediction pipeline (script)
 ├── spam_email_detector.ipynb  # Step-by-step notebook version of the article
+├── export_web_model.py     # Exports trained Keras weights for TensorFlow.js
 ├── Emails.csv              # Dataset (5,171 labeled emails, from GeeksforGeeks)
 ├── requirements.txt        # Python dependencies
+├── vercel.json             # Vercel config (rootDirectory: web)
+├── web/                    # Vercel web app (TensorFlow.js)
+│   ├── index.html
+│   ├── app.js
+│   ├── styles.css
+│   ├── tokenizer.json
+│   └── model/              # Exported float32 weights + meta.json
 ├── README.md
 ├── .gitignore
 ├── spam_model.keras        # Generated after training (ignored by git)

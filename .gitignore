@@ -8,3 +8,6 @@ spam_model.keras
 *.h5
 tokenizer.pkl
 outputs/
+
+.vercel
+.env*
