@@ -2,7 +2,7 @@
 
 A deep learning project that classifies emails as **Spam** or **Ham (Not Spam)** using TensorFlow / Keras, based on the Geeksforgeeks article [Detecting Spam Emails Using Tensorflow in Python](https://www.geeksforgeeks.org/nlp/detecting-spam-emails-using-tensorflow-in-python).
 
-**Live web app:** https://spam-email-detector.vercel.app — paste an email and classify it in the browser using the exact trained LSTM model exported to TensorFlow.js (no Python backend needed).
+**Live web app:** https://spam-email-detector-ai.vercel.app — paste an email and classify it in the browser using the exact trained LSTM model exported to TensorFlow.js (no Python backend needed).
 
 ## What it does
 
